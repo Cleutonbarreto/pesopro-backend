@@ -7,13 +7,12 @@ import com.pesopro.app.enums.StatusProducao;
 import com.pesopro.app.mapper.ProducaoMapper;
 import com.pesopro.app.repositories.ProducaoRepository;
 import com.pesopro.app.repositories.ProdutosRepository;
-import com.pesopro.app.services.exceptions.DatabaseException;
-import com.pesopro.app.services.exceptions.ResourceNotFoundException;
+import com.pesopro.app.exceptions.DatabaseException;
+import com.pesopro.app.exceptions.ResourceNotFoundException;
 import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

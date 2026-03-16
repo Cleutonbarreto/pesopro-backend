@@ -38,6 +38,7 @@ public class Produtos implements Serializable {
     @Column(name = "categoria")
     private String categoria;
 
+    @Column(name = "data_cadastro")
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate dataCadastro;
 }

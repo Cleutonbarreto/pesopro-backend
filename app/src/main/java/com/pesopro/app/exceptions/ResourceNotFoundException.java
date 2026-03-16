@@ -1,4 +1,4 @@
-package com.pesopro.app.services.exceptions;
+package com.pesopro.app.exceptions;
 
 public class ResourceNotFoundException extends RuntimeException {
     private static final long serialVersionUID = 1L;

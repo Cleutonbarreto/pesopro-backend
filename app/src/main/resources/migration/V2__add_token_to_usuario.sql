@@ -1,0 +1,3 @@
+ALTER TABLE usuario
+ADD COLUMN token VARCHAR(500),
+ADD COLUMN token_expiracao TIMESTAMP;

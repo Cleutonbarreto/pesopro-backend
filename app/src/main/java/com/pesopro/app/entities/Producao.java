@@ -47,6 +47,7 @@ public class Producao implements Serializable {
     @Enumerated(EnumType.STRING)
     private StatusProducao status;
 
+    @Column(name = "data_producao")
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime dataProducao;
 
@@ -62,6 +63,7 @@ public class Producao implements Serializable {
     @Column(name = "produtos_categoria")
     private String produtoCategoria;
 
+    @Column(name = "data_producao_finalizada")
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime dataProducaoFinalizada ;
 

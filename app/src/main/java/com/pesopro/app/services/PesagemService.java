@@ -10,7 +10,7 @@ import com.pesopro.app.mapper.PesagemMapper;
 import com.pesopro.app.repositories.PesagemRepository;
 import com.pesopro.app.repositories.ProducaoRepository;
 import com.pesopro.app.repositories.ProdutosRepository;
-import com.pesopro.app.services.exceptions.DatabaseException;
+import com.pesopro.app.exceptions.DatabaseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -71,6 +71,8 @@ public class PesagemService {
             pesagem.setDataPesagem(LocalDateTime.now());
 
             pesagem = pesagemRepository.save(pesagem);
+            log.warn("💾 [SALVAR] Método: iniciarPesagem() -> Pesagem salva com ID={}, PesoBruto={}, Status={}",
+                    pesagem.getId(), pesagem.getPesoBruto(), pesagem.getStatus());
 
             return pesagemMapper.toDto(pesagem);
         } catch (DataAccessException e) {
@@ -81,9 +83,6 @@ public class PesagemService {
             throw new DatabaseException("Erro inesperado ao acessar o banco de dados.", e);
         }
     }
-
-
-
 
     public PesagemDTO atualizarPesagem(Long id, BigDecimal pesoBruto) {
         Pesagem pesagem = pesagemRepository.findById(id)
@@ -98,6 +97,8 @@ public class PesagemService {
         pesagem.setPesoLiquido(pesoBruto.subtract(pesoTubete));
 
         pesagem = pesagemRepository.save(pesagem);
+        log.warn("💾 [SALVAR] Método: atualizarPesagem() -> Pesagem atualizada ID={}, PesoBruto={}, PesoLiquido={}",
+                pesagem.getId(), pesagem.getPesoBruto(), pesagem.getPesoLiquido());
         return new PesagemDTO(pesagem);
     }
 
@@ -133,6 +134,8 @@ public class PesagemService {
         pesagem.setStatus(StatusPesagem.PRODUZINDO); // Ou outro valor se desejar
 
         pesagem = pesagemRepository.save(pesagem);
+        log.warn("💾 [SALVAR] Método: create() -> Pesagem salva com ID={}, PesoBruto={}, Status={}",
+                pesagem.getId(), pesagem.getPesoBruto(), pesagem.getStatus());
 
         // ⚠️ Verifica quantas pesagens existem para essa produção
         int totalPesagens = pesagemRepository.countByProducaoId(producao.getId());
